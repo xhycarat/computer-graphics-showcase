@@ -1,27 +1,27 @@
-# OpenGL Mesh Viewer
+# OpenGL 模型查看器
 
-An interactive viewer for imported meshes with a perspective camera, editable model transforms, an optional text overlay, and a running triangle count. The original program was developed for the first Computer Graphics assignment.
+这个交互式查看器支持导入网格、调整模型位姿、移动相机和查看实时三角形计数。项目源自计算机图形学课程的模型渲染作业。
 
-## Try it
+## 运行
 
-Build the repository and start `mesh_viewer`. CMake copies the included textured sample next to the executable. To inspect another mesh, pass a local OBJ path. Keep the OBJ, its MTL file, and referenced textures together so the material can be resolved.
+按[首页说明](../README.md)构建后运行 `mesh_viewer`。不传参数时打开随仓库提供的纹理示例。查看自己的模型时，可以传入 OBJ 路径，并把它引用的 MTL 文件和纹理放在相应位置。
 
 ```powershell
 .\build\Release\mesh_viewer.exe "path\to\model.obj"
 ```
 
-| Input | Action |
+| 输入 | 操作 |
 | --- | --- |
-| Left / right / middle mouse drag | Rotate / translate / scale the model |
-| Mouse wheel | Zoom |
-| W, A, S, D | Move the camera |
-| Arrow keys and Page Up / Page Down | Translate the model along the three axes |
-| 1, 2, 3 and + / − | Rotate the model along each axis and change its scale |
-| R / Shift + R | Reset the camera / model |
-| H / Escape | Toggle help / close |
+| 鼠标左键、中键、右键拖动 | 依次用于旋转、缩放、平移模型 |
+| 滚轮 | 缩放视图 |
+| W、A、S、D | 移动相机 |
+| 方向键、Page Up、Page Down | 沿三个轴移动模型 |
+| 1、2、3 和 +、− | 绕各轴旋转模型和调整比例 |
+| R、Shift + R | 分别重置相机和模型 |
+| H、Esc | 分别切换帮助和退出 |
 
-## How it works
+## 实现
 
-Assimp reads the scene hierarchy and triangulates mesh faces. The viewer uploads vertex positions, normals, UVs and indices to OpenGL buffers, then draws each mesh with the associated textures. The fragment shader combines ambient, diffuse, and specular terms. GLM handles camera and model transforms, and FreeType supplies glyphs for the overlay.
+Assimp 读取场景层级并将网格面三角化。程序把顶点、法线、UV 和索引上传到 OpenGL 缓冲区，并按材质绑定纹理。片元着色器计算环境光、漫反射和镜面高光，GLM 处理变换，FreeType 渲染帮助文字。
 
-The preview in the main README was captured from the original course demo using Cottage Free by Gerhald3D. The repository includes a separate, original sample model for a fresh checkout.
+首页的预览来自原课程演示，使用了 Gerhald3D 的 Cottage Free 模型。仓库内附自制的纹理示例模型。

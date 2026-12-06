@@ -1,25 +1,25 @@
-# CPU Ray Tracer
+# CPU 光线追踪
 
-A small ray tracer that renders two colored spheres inside a room. It traces camera rays against analytic spheres and planes, casts shadow rays towards a light, and recursively reflects rays from reflective materials.
+渲染一个带有彩色球体和反光地面的房间。CPU 计算相机射线与球体、平面的交点，向光源发射阴影射线，并对镜面材质递归追踪反射。项目源自计算机图形学课程的光线追踪作业。
 
-## Render a frame
+## 导出图像
 
 ```powershell
 .\build\Release\cpu_ray_tracer.exe --render-ppm scene.ppm
 ```
 
-This writes a binary PPM image using the same CPU renderer as the interactive application. The preview in the root README was produced by this command.
+命令使用与交互界面相同的 CPU 渲染流程，生成二进制 PPM 图像。首页预览由这条命令生成。
 
-## Explore interactively
+## 交互查看
 
-Open `cpu_ray_tracer` with no arguments to use the FreeGLUT viewer.
+不带参数运行 `cpu_ray_tracer`，可打开 FreeGLUT 查看窗口。
 
-| Input | Action |
+| 输入 | 操作 |
 | --- | --- |
-| W, A, S, D / Q, E | Move the camera in the scene |
-| Mouse drag | Rotate the view |
-| I, K, J, L and + / − | Change the light position and intensity |
-| 1, 2, 3 | Switch render quality |
-| R / H | Reset the scene / show help |
+| W、A、S、D 和 Q、E | 在场景中移动相机 |
+| 鼠标拖动 | 旋转视角 |
+| I、K、J、L 和 +、− | 调整光源位置与强度 |
+| 1、2、3 | 切换渲染质量 |
+| R、H | 分别重置场景和显示帮助 |
 
-The room, light, and material parameters are defined in [main.cpp](main.cpp). The interactive viewer presents the rendered pixel buffer. The scene implementation originated in the third Computer Graphics assignment.
+房间、灯光和材质参数在 [main.cpp](main.cpp) 中定义。交互窗口显示 CPU 渲染生成的像素缓冲区。

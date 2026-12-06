@@ -1,22 +1,22 @@
-# Quaternion Motion Paths
+# 四元数路径动画
 
-A desktop animation viewer for comparing translation and orientation interpolation. The cube, coordinate axes, path guides, and live trail make the transform at each point visible.
+立方体、坐标轴、路径和运动轨迹一起显示各帧的位姿，用来观察位置插值与旋转插值的效果。项目源自计算机图形学课程的动画作业。
 
-## Explore the demo
+## 操作
 
-| Input | Action |
+按[首页说明](../README.md)构建后运行 `motion_paths`。选择路径并按空格播放。在同一路径中切换插值方式，可以观察旋转过程的差异。
+
+| 输入 | 操作 |
 | --- | --- |
-| 1 | Translation across two keyframes |
-| 2 | Rotation in place |
-| 3 | Combined translation and rotation |
-| 4 | Multi-point path |
-| 5 | Spiral path |
-| Space / R | Play or pause / reset |
-| I / L | Switch between SLERP and normalized LERP / toggle looping |
-| S, P, A, T | Toggle endpoint guides, the planned path, axes, and the motion trail |
-| Up / Down | Change playback speed |
-| Mouse drag / wheel | Orbit the camera / zoom |
+| 1 | 两个关键帧之间的平移 |
+| 2 | 原地旋转 |
+| 3 | 同时平移和旋转 |
+| 4 | 多点路径 |
+| 5 | 螺旋路径 |
+| 空格、R | 分别播放或暂停、重置 |
+| I、L | 分别切换旋转插值和循环播放 |
+| S、P、A、T | 分别切换端点辅助线、规划路径、坐标轴和运动轨迹 |
+| 上、下方向键 | 调整播放速率 |
+| 鼠标拖动、滚轮 | 旋转相机、缩放视图 |
 
-Start `motion_paths` after building from the [root instructions](../README.md). Choose a mode, press Space, and switch interpolation modes on the same path to compare how the cube turns.
-
-Position uses linear interpolation with a smoothstep time curve. Orientation uses unit quaternions and switches between spherical linear interpolation (SLERP) and normalized linear interpolation (LERP). The cube transform is assembled from the current position and orientation on each frame. This project originated in the second Computer Graphics assignment.
+位置使用线性插值，并用 smoothstep 平滑时间进度。姿态以单位四元数表示，可以在球面线性插值（SLERP）和归一化线性插值（LERP）之间切换。每一帧根据当前的位置和姿态更新立方体的变换。
