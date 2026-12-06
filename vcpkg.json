@@ -1,0 +1,11 @@
+{
+  "name": "computer-graphics-showcase",
+  "version-string": "0.1.0",
+  "dependencies": [
+    "assimp",
+    "freeglut",
+    "freetype",
+    "glfw3",
+    "glm"
+  ]
+}

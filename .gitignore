@@ -1,0 +1,10 @@
+/build/
+/out/
+.vs/
+__pycache__/
+*.py[cod]
+*.ply
+*.ppm
+*.pdb
+*.obj.user
+CMakeUserPresets.json
